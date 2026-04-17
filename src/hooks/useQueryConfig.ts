@@ -1,0 +1,17 @@
+import { QueryClient } from '@tanstack/react-query';
+
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime:           5 * 60 * 1000, // 5 minutos
+      gcTime:             10 * 60 * 1000, // 10 minutos (antes cacheTime)
+      retry:               2,
+      retryDelay:          (attempt) => Math.min(1000 * 2 ** attempt, 30_000),
+      refetchOnReconnect:  true,
+      refetchOnWindowFocus: false,
+    },
+    mutations: {
+      retry: 0,
+    },
+  },
+});

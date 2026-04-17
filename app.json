@@ -1,0 +1,78 @@
+{
+  "expo": {
+    "name": "clario-app",
+    "slug": "clario-app",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "clario",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.davidcoronacruz.clarioapp",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Usamos la cámara para escanear códigos de barras de productos y tomar fotos de tickets.",
+        "NSPhotoLibraryUsageDescription": "Usamos tu galería para agregar fotos de tickets, productos y tu perfil.",
+        "NSLocationWhenInUseUsageDescription": "Usamos tu ubicación para registrar dónde realizas tus compras.",
+        "NSUserNotificationsUsageDescription": "Enviamos notificaciones para recordarte re-surtir artículos y mantenerte al tanto de tu presupuesto."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.davidcoronacruz.clarioapp",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Usamos la cámara para escanear códigos de barras de productos y tomar fotos de tickets."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Usamos tu ubicación para registrar dónde realizas tus compras."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Usamos tu galería para agregar fotos de tickets, productos y tu perfil."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#ffffff"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
